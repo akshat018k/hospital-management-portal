@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint | Hospital Management Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-icon">✚</span><span>CarePoint<small>HOSPITAL PORTAL</small></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <a class="nav-link active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav-link" href="#patients">♙ <span>Patients</span></a>
+    <a class="nav-link" href="#doctors">⚕ <span>Doctors</span></a>
+    <a class="nav-link" href="#appointments">▣ <span>Appointments</span></a>
+    <p class="nav-label">HOSPITAL</p>
+    <a class="nav-link" href="#departments">▤ <span>Departments</span></a>
+    <a class="nav-link" href="#services">✚ <span>Medical Services</span></a>
+    <div class="sidebar-bottom">
+      <div class="avatar">AD</div>
+      <div><b>Admin Desk</b><small>Administrator</small></div><span class="online"></span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SUNDAY, DECEMBER 06, 2026</p>
+        <h1>Hospital Overview</h1>
+      </div>
+      <div class="top-actions"><span class="status"><i></i> System Online</span>
+        <div class="avatar">AD</div>
+      </div>
+    </header>
+
+    <section id="overview">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow light">CAREPOINT HEALTHCARE</p>
+          <h2>Good health starts with<br>better care management.</h2>
+          <p>Manage patients, appointments and hospital services in one place.</p><a class="button white"
+            href="#appointments">＋ Book appointment</a>
+        </div>
+        <div class="welcome-art">✚</div>
+      </div>
+      <div class="stats">
+        <article class="stat-card">
+          <div class="stat-icon blue">♙</div>
+          <p>Total Patients</p><strong id="patientCount">0</strong><small>Registered in portal</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon purple">⚕</div>
+          <p>Available Doctors</p><strong>12</strong><small>Across departments</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon orange">▣</div>
+          <p>Appointments</p><strong id="appointmentCount">0</strong><small>Saved appointments</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green">✚</div>
+          <p>Departments</p><strong>6</strong><small>Care specialties</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel" id="patients">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">PATIENT RECORDS</p>
+            <h2>Patient Registration</h2>
+          </div><span class="pill">New patient</span>
+        </div>
+        <form id="patientForm" class="form-grid">
+          <label>Full name<input name="name" placeholder="Enter patient name" required></label>
+          <label>Age<input name="age" type="number" min="0" max="120" placeholder="e.g. 28" required></label>
+          <label>Gender<select name="gender" required>
+              <option value="">Select gender</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Other</option>
+            </select></label>
+          <label>Phone number<input name="phone" type="tel" pattern="[0-9+() -]{7,18}" placeholder="+91 98765 43210"
+              required></label>
+          <label class="full">Email address<input name="email" type="email" placeholder="patient@email.com"></label>
+          <label class="full">Address<textarea name="address" rows="2" placeholder="Patient address"></textarea></label>
+          <div class="full form-footer"><span class="hint">Fields marked required must be completed.</span><button
+              class="button primary" type="submit">Register patient</button></div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Age / Gender</th>
+                <th>Phone</th>
+                <th>Patient ID</th>
+              </tr>
+            </thead>
+            <tbody id="patientRows">
+              <tr class="empty">
+                <td colspan="4">No patients registered yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="appointments">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">SCHEDULE A VISIT</p>
+            <h2>Appointment Form</h2>
+          </div><span class="pill">Booking</span>
+        </div>
+        <form id="appointmentForm" class="form-grid">
+          <label>Patient name<input name="patient" placeholder="Patient full name" required></label>
+          <label>Doctor<select name="doctor" required>
+              <option value="">Choose doctor</option>
+              <option>Dr. Aanya Shah</option>
+              <option>Dr. Rahul Mehta</option>
+              <option>Dr. Neel Patel</option>
+              <option>Dr. Sara Khan</option>
+              <option>Dr. Karan Desai</option>
+            </select></label>
+          <label>Department<select name="department" required>
+              <option value="">Choose department</option>
+              <option>Cardiology</option>
+              <option>Neurology</option>
+              <option>Orthopedics</option>
+              <option>Pediatrics</option>
+              <option>Dermatology</option>
+              <option>General Medicine</option>
+            </select></label>
+          <label>Date<input name="date" type="date" required></label>
+          <label>Preferred time<input name="time" type="time" required></label>
+          <label>Visit type<select name="visit" required>
+              <option>Consultation</option>
+              <option>Follow-up</option>
+              <option>Emergency</option>
+            </select></label>
+          <div class="full form-footer"><span class="hint">Your booking will appear below.</span><button
+              class="button primary" type="submit">Confirm appointment</button></div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date & time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="appointmentRows">
+              <tr class="empty">
+                <td colspan="4">No appointments booked yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel directory" id="doctors">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">OUR SPECIALISTS</p>
+          <h2>Doctor Directory</h2>
+        </div><span class="muted">12 specialists available</span>
+      </div>
+      <div class="doctor-grid">
+        <article class="doctor">
+          <div class="doctor-avatar da1">AS</div>
+          <div>
+            <h3>Dr. Aanya Shah</h3>
+            <p>Cardiologist</p><small>MBBS, MD · 10 years experience</small>
+          </div><span class="available">Available</span>
+        </article>
+        <article class="doctor">
+          <div class="doctor-avatar da2">RM</div>
+          <div>
+            <h3>Dr. Rahul Mehta</h3>
+            <p>Neurologist</p><small>MBBS, DM · 12 years experience</small>
+          </div><span class="available">Available</span>
+        </article>
+        <article class="doctor">
+          <div class="doctor-avatar da3">NP</div>
+          <div>
+            <h3>Dr. Neel Patel</h3>
+            <p>Orthopedic Surgeon</p><small>MS Ortho · 8 years experience</small>
+          </div><span class="available">Available</span>
+        </article>
+        <article class="doctor">
+          <div class="doctor-avatar da4">SK</div>
+          <div>
+            <h3>Dr. Sara Khan</h3>
+            <p>Pediatrician</p><small>MBBS, DCH · 9 years experience</small>
+          </div><span class="available">Available</span>
+        </article>
+        <article class="doctor">
+          <div class="doctor-avatar da5">KD</div>
+          <div>
+            <h3>Dr. Karan Desai</h3>
+            <p>Dermatologist</p><small>MD Dermatology · 7 years experience</small>
+          </div><span class="available">Available</span>
+        </article>
+        <article class="doctor">
+          <div class="doctor-avatar da6">MI</div>
+          <div>
+            <h3>Dr. Meera Iyer</h3>
+            <p>General Physician</p><small>MBBS, MD · 11 years experience</small>
+          </div><span class="available">Available</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <section class="panel" id="departments">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">SPECIALTY CARE</p>
+            <h2>Departments</h2>
+          </div>
+        </div>
+        <div class="department-list">
+          <div><span class="dept-icon">♡</span><b>Cardiology</b><small>Heart & circulation</small></div>
+          <div><span class="dept-icon">◉</span><b>Neurology</b><small>Brain & nervous system</small></div>
+          <div><span class="dept-icon">✚</span><b>Orthopedics</b><small>Bones & joints</small></div>
+          <div><span class="dept-icon">♧</span><b>Pediatrics</b><small>Child healthcare</small></div>
+          <div><span class="dept-icon">✧</span><b>Dermatology</b><small>Skin & hair</small></div>
+          <div><span class="dept-icon">＋</span><b>General Medicine</b><small>Primary healthcare</small></div>
+        </div>
+      </section>
+      <section class="panel" id="services">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">CARE & TREATMENT</p>
+            <h2>Medical Services</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="service-table">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Department</th>
+                <th>Indicative fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>General Consultation</td>
+                <td>General Medicine</td>
+                <td>₹500</td>
+              </tr>
+              <tr>
+                <td>ECG</td>
+                <td>Cardiology</td>
+                <td>₹800</td>
+              </tr>
+              <tr>
+                <td>Blood Test</td>
+                <td>Diagnostics</td>
+                <td>₹400</td>
+              </tr>
+              <tr>
+                <td>X-Ray</td>
+                <td>Radiology</td>
+                <td>₹700</td>
+              </tr>
+              <tr>
+                <td>Skin Consultation</td>
+                <td>Dermatology</td>
+                <td>₹600</td>
+              </tr>
+              <tr>
+                <td>Physiotherapy</td>
+                <td>Orthopedics</td>
+                <td>₹900</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint fee-note">Fees are sample values for demonstration only.</p>
+      </section>
+    </section>
+    <footer>© 2026 CarePoint Hospital Portal <span>Designed for better patient care.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>
